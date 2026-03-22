@@ -1,0 +1,46 @@
+{
+  "created_at": null,
+  "onboarding_complete": false,
+  "setup_pending": false,
+  "agent": {
+    "name": "",
+    "tone": "",
+    "personality_notes": "",
+    "never_do": []
+  },
+  "adhd_profile": {
+    "diagnosis_status": "",
+    "presentation": "",
+    "core_struggles": [],
+    "hyperfocus_areas": [],
+    "medication": "",
+    "medication_notes": ""
+  },
+  "schedule": {
+    "peak_hours": "",
+    "low_energy_hours": "",
+    "danger_zones": []
+  },
+  "context": {
+    "life_situation": "",
+    "current_system": "",
+    "caregiving_notes": ""
+  },
+  "emotional_profile": {
+    "rsd_severity": "",
+    "rsd_recovery_strategies": [],
+    "flooding_triggers": [],
+    "self_criticism_level": "",
+    "burnout_pattern": ""
+  },
+  "hormonal_profile": {
+    "tracks_cycle": false,
+    "hard_phase_notes": ""
+  },
+  "support_style": {
+    "checkin_frequency": "",
+    "accountability_approach": "",
+    "crisis_response_preference": "",
+    "celebration_style": ""
+  }
+}

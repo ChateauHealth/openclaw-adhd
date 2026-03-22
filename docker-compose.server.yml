@@ -1,0 +1,34 @@
+# docker-compose.server.yml
+#
+# Server override for the ADHD assistant deployment.
+# Use this ON THE SERVER (not your dev machine):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.server.yml up -d
+#
+# Or set COMPOSE_FILE in your .env to avoid typing both files every time:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.server.yml
+
+services:
+  openclaw-gateway:
+    # Mount the custom skills directory into the container so the agent
+    # has access to adhd-onboarding and any future adhd-* skills.
+    volumes:
+      - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
+      - ${OPENCLAW_WORKSPACE_DIR:-${OPENCLAW_CONFIG_DIR}/workspace-adhd-assistant}:/home/node/.openclaw/workspace
+      - ${OPENCLAW_SKILLS_DIR:-./skills}:/home/node/.openclaw/skills/custom:ro
+
+    environment:
+      # Uncomment and set if you use Tailscale on the server
+      # OPENCLAW_GATEWAY_BIND: tailnet
+
+      # Ensures the agent reads the seeded user profile on every startup
+      OPENCLAW_USER_PROFILE: ${OPENCLAW_USER_PROFILE:-/home/node/.openclaw/user_profile.json}
+
+    # Auto-restart unless you explicitly stop it
+    restart: unless-stopped
+
+  openclaw-cli:
+    volumes:
+      - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
+      - ${OPENCLAW_WORKSPACE_DIR:-${OPENCLAW_CONFIG_DIR}/workspace-adhd-assistant}:/home/node/.openclaw/workspace
+      - ${OPENCLAW_SKILLS_DIR:-./skills}:/home/node/.openclaw/skills/custom:ro
