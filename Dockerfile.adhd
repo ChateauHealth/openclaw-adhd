@@ -1,4 +1,4 @@
-FROM openclaw:adhd
+FROM ghcr.io/openclaw/openclaw:latest
 
 # Bake the ADHD workspace templates and blank profile into the image
 COPY skills/adhd-onboarding/workspace-templates/ /adhd-seed/workspace/
