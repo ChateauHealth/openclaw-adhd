@@ -1,0 +1,17 @@
+services:
+  adhd-assistant:
+    image: openclaw:adhd-final
+    environment:
+      HOME: /home/node
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN}
+      OPENCLAW_USER_PROFILE: /home/node/.openclaw/user_profile.json
+      TZ: ${OPENCLAW_TZ:-UTC}
+    volumes:
+      - adhd_data:/home/node/.openclaw
+    ports:
+      - "18791:18789"
+    restart: unless-stopped
+    command: ["gateway", "--bind", "lan", "--port", "18789"]
+
+volumes:
+  adhd_data:

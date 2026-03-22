@@ -1,0 +1,22 @@
+FROM openclaw:adhd
+
+# Bake the ADHD workspace templates and blank profile into the image
+COPY skills/adhd-onboarding/workspace-templates/ /adhd-seed/workspace/
+COPY skills/adhd-onboarding/user_profile.template.json /adhd-seed/user_profile.json
+
+# Write a seed+launch script
+RUN printf '#!/bin/sh\n\
+WORKSPACE=/home/node/.openclaw/workspace-adhd-assistant\n\
+PROFILE=/home/node/.openclaw/user_profile.json\n\
+if [ ! -d "$WORKSPACE" ]; then\n\
+  mkdir -p "$WORKSPACE/memory"\n\
+  cp /adhd-seed/workspace/*.md "$WORKSPACE/"\n\
+  echo "Seeded workspace"\n\
+fi\n\
+if [ ! -f "$PROFILE" ]; then\n\
+  cp /adhd-seed/user_profile.json "$PROFILE"\n\
+  echo "Seeded user profile"\n\
+fi\n\
+exec node dist/index.js "$@"\n' > /adhd-entrypoint.sh && chmod +x /adhd-entrypoint.sh
+
+ENTRYPOINT ["/adhd-entrypoint.sh"]
